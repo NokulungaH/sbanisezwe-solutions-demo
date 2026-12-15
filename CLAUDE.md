@@ -6,13 +6,13 @@ before making changes.
 
 ## Project facts (fill these in for each prospect)
 
-- **Business name:** TODO
-- **Industry / what they do:** TODO
-- **Location / service area:** TODO
-- **Phone / email to display:** TODO (use the business's public details only)
-- **Brand colors:** TODO (hex values; otherwise derive a palette from their logo or storefront)
-- **Tone:** TODO (e.g. warm and local, premium, playful, no-nonsense)
-- **Key goal of the site:** TODO (e.g. get calls, book appointments, show menu)
+- **Business name:** Sbanisezwe Solutions
+- **Industry / what they do:** Telecommunications / connectivity provider: Fibre, LTE, Satellite Internet, Voice Solutions and Business Communication Services, for homes and businesses. Sells packages via a Vox reseller shop: https://shop.vox.co.za/sbanisezwe
+- **Location / service area:** Not published. Office line is a 031 (Durban / eThekwini, KZN) number, but service area is unconfirmed, so the site does not state one. Address and hours are placeholders.
+- **Phone / email to display:** Lloyd Nzimande 078 722 2026 · Office 031 001 5544 · lloyd.nzimande@sbanisezwesolutions.co.za (supplied by the business)
+- **Brand colors:** No logo yet. Placeholder palette: navy #0b1f3a / #12305a, teal #00796b (on light) and #00c2b2 (on dark), amber #ffb627. Replace when the official logo arrives.
+- **Tone:** Trustworthy, modern, approachable; plain-spoken tech, not jargon-heavy.
+- **Key goal of the site:** Send visitors to the online shop to order packages, and get calls/emails for advice.
 
 ## Tech rules
 

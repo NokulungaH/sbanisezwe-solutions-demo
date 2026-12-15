@@ -1,29 +1,30 @@
 /* ==========================================================
    THEME: Sbanisezwe Solutions. Everything else reads from these.
-   (Placeholder palette until the official logo/brand colours arrive.)
+   Colours taken from the client's poster: black, lime green, bulb yellow.
    ========================================================== */
 :root {
   --color-bg: #ffffff;
   --color-surface: #ffffff;
-  --color-alt: #f2f6fa;
-  --color-line: #e1e8f0;
-  --color-text: #12213a;
-  --color-muted: #56657d;
-  --color-primary: #00796b;       /* teal: buttons, links, accents (AA on white) */
-  --color-primary-dark: #005f54;
-  --color-primary-soft: #e3f5f2;
+  --color-alt: #f5f7f1;
+  --color-line: #e3e8dc;
+  --color-text: #151515;
+  --color-muted: #595f52;
+  --color-primary: #4a7a1c;       /* deep green: links, text accents, buttons on light (AA on white) */
+  --color-primary-dark: #3a6115;
+  --color-primary-soft: #eef5e4;
   --color-on-primary: #ffffff;
-  --color-accent: #00c2b2;        /* bright signal teal, used on dark backgrounds */
-  --color-accent-dark: #00a898;
-  --color-on-accent: #0b1f3a;
-  --color-highlight: #ffb627;     /* amber */
-  --color-dark: #0b1f3a;          /* navy: hero, CTA band and footer */
-  --color-dark-2: #12305a;
+  --color-accent: #8cc63f;        /* brand lime, used on dark backgrounds and big buttons */
+  --color-accent-dark: #7ab12f;
+  --color-on-accent: #111111;
+  --color-highlight: #ffd60a;     /* light-bulb yellow */
+  --color-dark: #111111;          /* black: hero, CTA band and footer */
+  --color-dark-2: #1c2414;
   --color-on-dark: #ffffff;
-  --color-on-dark-muted: #c3d0e3;
+  --color-on-dark-muted: #c9cfc1;
   --color-error: #c62828;
 
-  --font-heading: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Allura", "Segoe Script", cursive;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius: 16px;
@@ -111,18 +112,16 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid var(--color-line);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; }
-.logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--color-dark); }
-.logo-mark { width: 40px; height: 40px; flex: none; }
-.lm-bg { fill: var(--color-dark); }
-.lm-dot { fill: var(--color-accent); }
-.lm-arc1, .lm-arc2 { fill: none; stroke-width: 4.2; stroke-linecap: round; }
-.lm-arc1 { stroke: var(--color-accent); }
-.lm-arc2 { stroke: var(--color-highlight); }
-.logo-text { font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; line-height: 1; letter-spacing: -0.02em; }
-.logo-text small {
-  display: block; font-family: var(--font-body); font-size: 0.62rem; font-weight: 700;
-  letter-spacing: 0.32em; text-transform: uppercase; color: var(--color-primary); margin-top: 0.3rem;
-}
+/* Wordmark: bold "Sbanisezwe", script "Solutions", lime swoosh, bulb icon */
+.logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--color-dark); }
+.logo-bulb { width: 40px; height: 40px; flex: none; }
+.bulb-rays, .bulb-base { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.bulb-glass { fill: var(--color-highlight); stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; }
+.wordmark { display: grid; justify-items: start; line-height: 1; padding-top: 0.15rem; }
+.wm-main { font-family: var(--font-heading); font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; }
+.wm-script { font-family: var(--font-script); font-weight: 400; font-size: 1.95rem; line-height: 0.75; margin: -0.05rem 0 0 0.9rem; }
+.wm-swoosh { width: 100%; height: 7px; margin-top: 0.1rem; }
+.wm-swoosh path { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; }
 
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.75rem; align-items: center; }
 .site-nav a:not(.btn) { color: var(--color-muted); text-decoration: none; font-weight: 600; }
@@ -262,14 +261,15 @@ p { margin: 0 0 1em; }
 .service-cta h3 { color: var(--color-on-dark); }
 .service-cta p { color: var(--color-on-dark-muted); margin-bottom: 1.25rem !important; }
 
-.why-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
-@media (min-width: 560px) { .why-list { grid-template-columns: 1fr 1fr; } }
-.why-list li { display: flex; gap: 0.9rem; align-items: flex-start; }
-.why-num {
-  flex: none; font-family: var(--font-heading); font-weight: 800; font-size: 0.85rem;
-  color: var(--color-primary); background: var(--color-primary-soft);
-  padding: 0.3rem 0.55rem; border-radius: 8px;
+.why-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+.why-list li { display: flex; gap: 1rem; align-items: center; }
+.why-icon {
+  flex: none; width: 54px; height: 54px; display: grid; place-items: center;
+  border-radius: 50%; border: 2px solid var(--color-accent); background: var(--color-surface);
+  color: var(--color-primary);
 }
+.why-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.why-img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
 .why-list h3 { font-size: 1.02rem; margin-bottom: 0.25rem; color: var(--color-dark); }
 .why-list p { margin: 0; font-size: 0.95rem; color: var(--color-muted); }
 
@@ -345,6 +345,12 @@ p { margin: 0 0 1em; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--color-dark); color: var(--color-on-dark); border-top: 1px solid color-mix(in srgb, var(--color-on-dark) 8%, transparent); }
+.footer-brand {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  padding-block: 2.5rem 1.75rem; border-bottom: 1px solid color-mix(in srgb, var(--color-on-dark) 10%, transparent);
+}
+.site-footer .logo { color: var(--color-on-dark); }
+.footer-tagline { margin: 0; font-family: var(--font-heading); font-weight: 600; color: var(--color-on-dark-muted); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding-block: 1.75rem; font-size: 0.9rem; }
 .footer-inner p { margin: 0; }
 .site-footer .muted { color: color-mix(in srgb, var(--color-on-dark) 65%, transparent); }

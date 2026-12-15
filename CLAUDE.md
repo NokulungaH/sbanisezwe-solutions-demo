@@ -10,7 +10,8 @@ before making changes.
 - **Industry / what they do:** Telecommunications / connectivity provider: Fibre, LTE, Satellite Internet, Voice Solutions and Business Communication Services, for homes and businesses. Sells packages via a Vox reseller shop: https://shop.vox.co.za/sbanisezwe
 - **Location / service area:** Not published. Office line is a 031 (Durban / eThekwini, KZN) number, but service area is unconfirmed, so the site does not state one. Address and hours are placeholders.
 - **Phone / email to display:** Lloyd Nzimande 078 722 2026 · Office 031 001 5544 · lloyd.nzimande@sbanisezwesolutions.co.za (supplied by the business)
-- **Brand colors:** No logo yet. Placeholder palette: navy #0b1f3a / #12305a, teal #00796b (on light) and #00c2b2 (on dark), amber #ffb627. Replace when the official logo arrives.
+- **Brand colors:** From the client's poster (assets/img/sbanisezwe-poster.jpg): black #111111, lime green #8cc63f (deep green #4a7a1c for text on white, for AA contrast), light-bulb yellow #ffd60a. Wordmark is rebuilt in code (Poppins 800 + Allura script + lime swoosh + bulb icon); swap for an original logo file if the client supplies one.
+- **Tagline:** "Smart Solutions. Stronger Connections." Brand themes: Smart Solutions · Stronger Connections · Better Tomorrow.
 - **Tone:** Trustworthy, modern, approachable; plain-spoken tech, not jargon-heavy.
 - **Key goal of the site:** Send visitors to the online shop to order packages, and get calls/emails for advice.
 

@@ -48,13 +48,35 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
 
-// Website package buttons: pre-select that package in the contact form
+// Expandable service cards: the button in each heading toggles the panel;
+// clicking anywhere else on the card (except links) does the same.
+document.querySelectorAll('.expandable').forEach((card) => {
+  const btn = card.querySelector('.service-toggle');
+  const panel = document.getElementById(btn.getAttribute('aria-controls'));
+  const setOpen = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    card.classList.toggle('is-open', open);
+  };
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a, button, .service-more')) return;
+    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+  });
+});
+
+// "Ask about…" and package buttons: pre-select that service in the contact form
 document.querySelectorAll('[data-service]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const select = document.getElementById('service');
     if (select) select.value = btn.dataset.service;
-    const business = document.querySelector('input[name="type"][value="Business"]');
-    if (business) business.checked = true;
+    if (btn.dataset.service.startsWith('Website')) {
+      const business = document.querySelector('input[name="type"][value="Business"]');
+      if (business) business.checked = true;
+    }
   });
 });
 

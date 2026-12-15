@@ -109,30 +109,90 @@
           <p class="muted">Whether for your home or business, we deliver dependable connections and professional websites, backed by exceptional service.</p>
         </div>
         <ul class="card-grid services">
-          <li class="card service reveal">
+          <li class="card service expandable reveal">
             <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg></span>
-            <h3>Fibre</h3>
+            <h3><button class="service-toggle" type="button" aria-expanded="false" aria-controls="sd-fibre">Fibre<span class="toggle-icon" aria-hidden="true"></span></button></h3>
             <p>Fast, stable fibre internet for streaming, working from home and running your business without interruption.</p>
+            <div class="service-more" id="sd-fibre" hidden>
+              <p class="more-label">Good for</p>
+              <ul class="more-list">
+                <li>Streaming, gaming and busy family homes</li>
+                <li>Working from home and video calls</li>
+                <li>Offices that rely on cloud apps and big file uploads</li>
+              </ul>
+              <div class="more-actions">
+                <a class="btn btn-small" href="https://shop.vox.co.za/sbanisezwe" target="_blank" rel="noopener">Browse the shop <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-small btn-outline" href="#contact" data-service="Fibre">Ask about Fibre</a>
+              </div>
+            </div>
           </li>
-          <li class="card service reveal">
+          <li class="card service expandable reveal">
             <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20v-6M8.5 9.5a5 5 0 017 0M5.6 6.6a9 9 0 0112.8 0"/><circle cx="12" cy="12.5" r="1.5"/></svg></span>
-            <h3>LTE</h3>
+            <h3><button class="service-toggle" type="button" aria-expanded="false" aria-controls="sd-lte">LTE<span class="toggle-icon" aria-hidden="true"></span></button></h3>
             <p>Wireless LTE that's quick to set up, ideal where fibre isn't available or as a reliable backup line.</p>
+            <div class="service-more" id="sd-lte" hidden>
+              <p class="more-label">Good for</p>
+              <ul class="more-list">
+                <li>Areas where fibre isn't available yet</li>
+                <li>Getting online quickly, without waiting for cabling</li>
+                <li>A backup line for when your main connection is down</li>
+              </ul>
+              <div class="more-actions">
+                <a class="btn btn-small" href="https://shop.vox.co.za/sbanisezwe" target="_blank" rel="noopener">Browse the shop <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-small btn-outline" href="#contact" data-service="LTE">Ask about LTE</a>
+              </div>
+            </div>
           </li>
-          <li class="card service reveal">
+          <li class="card service expandable reveal">
             <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0010 10M3 21l5-5M9.5 6.5l8 8M13 3l3 3-4.5 4.5-3-3zM18 8l3 3-4.5 4.5-3-3"/></svg></span>
-            <h3>Satellite Internet</h3>
+            <h3><button class="service-toggle" type="button" aria-expanded="false" aria-controls="sd-satellite">Satellite Internet<span class="toggle-icon" aria-hidden="true"></span></button></h3>
             <p>Get online almost anywhere. Satellite brings connectivity to rural and remote sites beyond traditional networks.</p>
+            <div class="service-more" id="sd-satellite" hidden>
+              <p class="more-label">Good for</p>
+              <ul class="more-list">
+                <li>Farms, rural homes and lodges</li>
+                <li>Remote sites, mines and construction projects</li>
+                <li>Places beyond fibre and mobile coverage</li>
+              </ul>
+              <div class="more-actions">
+                <a class="btn btn-small" href="https://shop.vox.co.za/sbanisezwe" target="_blank" rel="noopener">Browse the shop <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-small btn-outline" href="#contact" data-service="Satellite Internet">Ask about Satellite Internet</a>
+              </div>
+            </div>
           </li>
-          <li class="card service reveal">
+          <li class="card service expandable reveal">
             <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></span>
-            <h3>Voice Solutions</h3>
+            <h3><button class="service-toggle" type="button" aria-expanded="false" aria-controls="sd-voice">Voice Solutions<span class="toggle-icon" aria-hidden="true"></span></button></h3>
             <p>Clear, cost-effective voice services that keep you in touch with customers, colleagues and family.</p>
+            <div class="service-more" id="sd-voice" hidden>
+              <p class="more-label">Good for</p>
+              <ul class="more-list">
+                <li>Office phone lines and extensions</li>
+                <li>Businesses that need customers to reach them easily</li>
+                <li>Staying in touch with family and friends</li>
+              </ul>
+              <div class="more-actions">
+                <a class="btn btn-small" href="https://shop.vox.co.za/sbanisezwe" target="_blank" rel="noopener">Browse the shop <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-small btn-outline" href="#contact" data-service="Voice Solutions">Ask about Voice Solutions</a>
+              </div>
+            </div>
           </li>
-          <li class="card service reveal">
+          <li class="card service expandable reveal">
             <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"/></svg></span>
-            <h3>Business Communication</h3>
+            <h3><button class="service-toggle" type="button" aria-expanded="false" aria-controls="sd-business">Business Communication<span class="toggle-icon" aria-hidden="true"></span></button></h3>
             <p>Communication services built for businesses, connecting your teams, offices and customers on one dependable setup.</p>
+            <div class="service-more" id="sd-business" hidden>
+              <p class="more-label">Good for</p>
+              <ul class="more-list">
+                <li>Linking multiple offices or branches</li>
+                <li>Teams that work on site and remotely</li>
+                <li>Getting connectivity and voice from one provider</li>
+              </ul>
+              <div class="more-actions">
+                <a class="btn btn-small" href="https://shop.vox.co.za/sbanisezwe" target="_blank" rel="noopener">Browse the shop <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-small btn-outline" href="#contact" data-service="Business Communication Services">Ask about Business Communication</a>
+              </div>
+            </div>
           </li>
           <li class="card service service-cta reveal">
             <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4M7 9l-2 2 2 2M17 9l2 2-2 2M13 8l-2 6"/></svg></span>

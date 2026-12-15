@@ -12,6 +12,7 @@ before making changes.
 - **Phone / email to display:** Lloyd Nzimande 078 722 2026 · Office 031 001 5544 · lloyd.nzimande@sbanisezwesolutions.co.za (supplied by the business)
 - **Brand colors:** From the client's poster (assets/img/sbanisezwe-poster.jpg): black #111111, lime green #8cc63f (deep green #4a7a1c for text on white, for AA contrast), light-bulb yellow #ffd60a. Wordmark is rebuilt in code (Poppins 800 + Allura script + lime swoosh + bulb icon); swap for an original logo file if the client supplies one.
 - **Websites & web apps service:** Same company as Zentesting (user's words: "it's one company"). Presented as Sbanisezwe's own service with NO Zentesting name or link; enquiries go to Lloyd. Content and prices mirror the Zentesting site: Launch R1 500 (5 working days), Growth R3 500 (10 working days), Build from R8 000, care plans from R199/month, 50% deposit. Keep in step if those prices change.
+- **Service cards:** the five connectivity cards expand on click to a "Good for" list plus "Browse the shop" / "Ask about…" buttons. The card descriptions and "Good for" lists were written for the demo (no speeds, prices or coverage claims) and need client approval.
 - **Tagline:** "Smart Solutions. Stronger Connections." Brand themes: Smart Solutions · Stronger Connections · Better Tomorrow.
 - **Tone:** Trustworthy, modern, approachable; plain-spoken tech, not jargon-heavy.
 - **Key goal of the site:** Send visitors to the online shop to order packages, and get calls/emails for advice.

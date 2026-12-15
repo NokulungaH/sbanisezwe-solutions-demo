@@ -48,24 +48,70 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
 
-// Expandable service cards: the button in each heading toggles the panel;
-// clicking anywhere else on the card (except links) does the same.
-document.querySelectorAll('.expandable').forEach((card) => {
+// Expandable service cards
+// - Mouse (devices that can hover): open on hover, close when the pointer leaves.
+// - Touch: tap a card to open it; tapping another card or elsewhere closes it.
+// - Keyboard: the button in each heading toggles; tabbing out of a card closes it.
+const expandables = [...document.querySelectorAll('.expandable')];
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+const setCardOpen = (card, open) => {
   const btn = card.querySelector('.service-toggle');
   const panel = document.getElementById(btn.getAttribute('aria-controls'));
-  const setOpen = (open) => {
-    btn.setAttribute('aria-expanded', String(open));
-    panel.hidden = !open;
-    card.classList.toggle('is-open', open);
-  };
+  btn.setAttribute('aria-expanded', String(open));
+  panel.hidden = !open;
+  card.classList.toggle('is-open', open);
+};
+const openOnly = (card) => {
+  expandables.forEach((c) => setCardOpen(c, c === card));
+};
+const isOpen = (card) => card.classList.contains('is-open');
+
+expandables.forEach((card) => {
+  const btn = card.querySelector('.service-toggle');
+  let hoverTimer;
+
+  // Hover: short delay so sweeping the mouse across the grid doesn't flicker cards open
+  card.addEventListener('mouseenter', () => {
+    if (!canHover.matches) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => openOnly(card), 120);
+  });
+  card.addEventListener('mouseleave', () => {
+    if (!canHover.matches) return;
+    clearTimeout(hoverTimer);
+    // stay open only if a keyboard user is focused inside the card
+    if (!card.querySelector(':focus-visible')) setCardOpen(card, false);
+  });
+
+  // Click / tap / Enter / Space on the heading button
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+    clearTimeout(hoverTimer);
+    if (isOpen(card)) setCardOpen(card, false);
+    else openOnly(card);
   });
+
+  // Tap anywhere else on the card (not on its links or open panel)
   card.addEventListener('click', (e) => {
     if (e.target.closest('a, button, .service-more')) return;
-    setOpen(btn.getAttribute('aria-expanded') !== 'true');
+    e.stopPropagation();
+    if (canHover.matches) { openOnly(card); return; } // already open from hover; keep it open
+    if (isOpen(card)) setCardOpen(card, false);
+    else openOnly(card);
   });
+
+  // Keyboard: close when focus leaves the card (unless the mouse is still over it)
+  card.addEventListener('focusout', (e) => {
+    if (card.contains(e.relatedTarget)) return;
+    if (canHover.matches && card.matches(':hover')) return;
+    setCardOpen(card, false);
+  });
+});
+
+// Tap or click outside the cards closes any open card
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.expandable')) expandables.forEach((c) => setCardOpen(c, false));
 });
 
 // "Ask about…" and package buttons: pre-select that service in the contact form

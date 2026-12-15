@@ -56,6 +56,12 @@ The contact section uses `mailto:` and `tel:` links by default (no backend on
 GitHub Pages). If a working form is wanted later, use a hosted form service
 (e.g. Formspree or Netlify Forms) and note it in the README.
 
+## Cache busting
+
+GitHub Pages lets browsers keep CSS/JS for 10 minutes, so a new page can run with an old
+script. `index.html` loads `css/styles.css?v=N` and `js/main.js?v=N`: **bump N on every
+change to either file.**
+
 ## Git workflow
 
 - Commit in small, descriptive steps (e.g. "Add services section with 6 cards").

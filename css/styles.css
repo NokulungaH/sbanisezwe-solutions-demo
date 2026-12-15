@@ -276,6 +276,58 @@ p { margin: 0 0 1em; }
 .quote p { font-family: var(--font-heading); font-size: 1.1rem; line-height: 1.5; font-weight: 600; }
 .quote footer { color: var(--color-muted); font-size: 0.95rem; }
 
+/* ---------- Websites & web apps ---------- */
+.web-intro { display: grid; gap: 2rem; align-items: start; margin-bottom: 2.5rem; }
+@media (min-width: 960px) { .web-intro { grid-template-columns: 1.3fr 0.9fr; gap: 4rem; } }
+.web-intro .section-head { margin-bottom: 0; }
+.check-card {
+  background: var(--color-dark); color: var(--color-on-dark);
+  border-radius: var(--radius); padding: 1.5rem 1.75rem; box-shadow: var(--shadow-lg);
+}
+.check-title { font-family: var(--font-heading); font-weight: 700; margin-bottom: 0.9rem; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.checklist li { display: flex; gap: 0.6rem; align-items: baseline; color: var(--color-on-dark-muted); font-size: 0.97rem; }
+.checklist li::before { content: "✓"; flex: none; font-weight: 800; color: var(--color-accent); }
+
+.web-services {
+  list-style: none; margin: 0 0 3.5rem; padding: 0;
+  display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.web-services li { display: flex; gap: 0.9rem; align-items: flex-start; }
+.ws-num {
+  flex: none; font-family: var(--font-heading); font-weight: 800; font-size: 0.85rem;
+  color: var(--color-primary); background: var(--color-primary-soft);
+  padding: 0.3rem 0.55rem; border-radius: 8px;
+}
+.web-services h3 { font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--color-dark); }
+.web-services p { margin: 0; font-size: 0.95rem; color: var(--color-muted); }
+
+.pkg-heading { font-size: clamp(1.35rem, 2.5vw, 1.7rem); color: var(--color-dark); margin-bottom: 1.5rem; }
+.packages {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1.25rem; align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.pkg {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--color-surface); border: 1.5px solid var(--color-line);
+  border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow);
+}
+.pkg h4 { font-family: var(--font-heading); font-size: 1.3rem; margin: 0 0 0.3rem; color: var(--color-dark); }
+.pkg-for { color: var(--color-muted); font-size: 0.95rem; }
+.price { font-family: var(--font-heading); font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--color-dark); margin-bottom: 1.1rem; }
+.price span { display: block; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--color-muted); }
+.pkg-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.5rem; flex: 1; }
+.pkg-list li { display: flex; gap: 0.55rem; align-items: baseline; font-size: 0.95rem; }
+.pkg-list li::before { content: "✓"; flex: none; font-weight: 800; color: var(--color-primary); }
+.pkg-featured { border-color: var(--color-accent); border-width: 2px; box-shadow: var(--shadow-lg); }
+.pkg-badge {
+  position: absolute; top: -0.8rem; left: 1.75rem;
+  background: var(--color-accent); color: var(--color-on-accent);
+  font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.75rem; border-radius: 999px;
+}
+.pkg-note { margin: 1.5rem 0 0; font-size: 0.9rem; color: var(--color-muted); max-width: 52rem; }
+
 /* ---------- Shop banner ---------- */
 .shop-banner {
   position: relative; overflow: hidden;

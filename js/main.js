@@ -48,6 +48,16 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
 
+// Website package buttons: pre-select that package in the contact form
+document.querySelectorAll('[data-service]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const select = document.getElementById('service');
+    if (select) select.value = btn.dataset.service;
+    const business = document.querySelector('input[name="type"][value="Business"]');
+    if (business) business.checked = true;
+  });
+});
+
 // Contact form: no backend on GitHub Pages, so it opens the visitor's
 // email app with the message prefilled (mailto). Swap for Formspree etc. later.
 const form = document.getElementById('contact-form');

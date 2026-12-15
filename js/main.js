@@ -47,3 +47,45 @@ if ('IntersectionObserver' in window) {
 } else {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
+
+// Contact form: no backend on GitHub Pages, so it opens the visitor's
+// email app with the message prefilled (mailto). Swap for Formspree etc. later.
+const form = document.getElementById('contact-form');
+const errorEl = document.getElementById('form-error');
+const CONTACT_EMAIL = 'lloyd.nzimande@sbanisezwesolutions.co.za';
+
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const get = (k) => String(data.get(k) || '').trim();
+    const name = get('name');
+    const phone = get('phone');
+    const email = get('email');
+    const service = get('service');
+    const type = get('type');
+    const message = get('message');
+
+    let error = '';
+    if (!name) error = 'Please enter your name.';
+    else if (!phone && !email) error = 'Please give us a phone number or email so we can reply.';
+    else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) error = 'Please enter a valid email address.';
+
+    if (error) {
+      errorEl.textContent = error;
+      errorEl.hidden = false;
+      return;
+    }
+    errorEl.hidden = true;
+
+    const subject = `Website enquiry: ${service} (${type})`;
+    const lines = [`Name: ${name}`];
+    if (phone) lines.push(`Phone: ${phone}`);
+    if (email) lines.push(`Email: ${email}`);
+    lines.push(`Interested in: ${service}`, `For: ${type}`);
+    if (message) lines.push('', message);
+    const body = lines.join('\n');
+
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
